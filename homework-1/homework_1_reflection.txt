@@ -1,0 +1,14 @@
+Reflection
+i. Overall process and steps for approaching this week's homework file
+I answered the problems with the process outlined below:
+- Determine the variables relevant to the problems
+- Answer the question: "What is the process behind those variables?"
+	- In the first problem with the coins, I had to first understand the process the problem is describing specifically.
+- Determine which one is the most relevant distribution to what the process is describing (e.g. In the first question, the process was described as picking a coin out of 1000 quarters and once it was picked the side facing up was heads. This led me to thinking it's a Bayes' Theorem application problem where there is a current state to limit the population at which we are calculating the probability for.)
+
+ii. What about your solutions in the file did you struggle with the most?
+- I struggled most with the last problem. The second question of question 4 is most challenging as it's been a while since I've touched probability distributions. It was hard for me to visualize at first what the distribution linked to the 100 widgets in order to come up with the answer for that question. The concept of "what is the probability that X is at least some value" was a bit of a review. 
+
+
+iii. What about your solutions in the file are you most proud of?
+- The solution I'm most proud of is the simulation I made for the coin flips. I was able to integrate some of the programming I learned in other classes and see how and why probabilities work. 
