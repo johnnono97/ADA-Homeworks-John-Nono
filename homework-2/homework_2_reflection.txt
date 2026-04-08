@@ -1,0 +1,18 @@
+Homework 2 Reflection
+
+⁃ Describe your overall process and steps for approaching this week’s homework file
+	⁃ The overall process involves understanding the dataset first—determining what columns (variables) there are and what’s the variable we’re interested in analyzing. In this case, it was the reading for Mercuronium. 
+
+	⁃ In the problems, it requires being able to think in terms of grouping before aggregating and getting the metrics we need. For example, the goal at first is to just group by Location and then group by Location and Time of Day—something knowledge of SQL trains a person best in. 
+
+
+⁃ What about your solutions in the file did you struggle with the most?
+	⁃ I struggled most with applying the custom functions provided. Given the fact that it wasn’t something I wrote, I wouldn’t understand it at first glance and would need to test it out at first. 
+
+
+⁃ Did anything surprise you in the course of completing this week’s assignment?
+	⁃ For this week’s assignment, a lot of it was a bit of a review to me so I wasn’t surprised with anything. 
+
+
+⁃ What about your solutions in the file are you most proud of?
+	⁃ The solution I’m most proud of was Problem 6. I was able to come up with the fact that we are comparing two different means given the same location. At first, I thought we were just comparing different locations to one another but I thought it would be odd to do that. I then remembered to look at the dataset again and come up with the fact that we have to compare a location to itself grouped by evening and morning (Time of Day). 
