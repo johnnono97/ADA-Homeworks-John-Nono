@@ -21,6 +21,8 @@ import pandas as pd
 from flask import Flask, jsonify, request, send_from_directory
 from sklearn.metrics.pairwise import cosine_similarity
 
+import shutil
+
 app = Flask(__name__, static_folder="static")
 
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "models")
@@ -362,6 +364,18 @@ def recommend_new_user():
         "recommendations": results,
     })
 
+
+@app.route("/rollback")
+def rollback():
+    import glob
+    pattern = os.path.join(MODELS_DIR, "recommender_*.pkl")
+    versions = sorted(glob.glob(pattern))
+    if len(versions) < 2:
+        return jsonify({"error": "no previous version to roll back to"}), 404
+    prev = versions[-2]
+    shutil.copy(prev, os.path.join(MODELS_DIR, "recommender.pkl"))
+    _cache.pop("recommender", None)
+    return jsonify({"status": "rolled back", "active_version": os.path.basename(prev)})
 
 if __name__ == "__main__":
     print("Starting Getflix Adventure inference server...")
