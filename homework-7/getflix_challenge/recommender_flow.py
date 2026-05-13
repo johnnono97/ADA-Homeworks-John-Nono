@@ -21,8 +21,12 @@ import pickle
 import numpy as np
 import pandas as pd
 from metaflow import FlowSpec, Parameter, step
-from surprise import KNNBasic, KNNWithMeans, SVD, Dataset, Reader
+from surprise import KNNBasic, KNNWithMeans, SVD, NMF, Dataset, Reader
 from surprise.model_selection import cross_validate
+
+import shutil
+from datetime import datetime
+
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "ml-100k")
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "flask_app", "models")
@@ -37,6 +41,7 @@ VALID_KEYS = {
     "svd_f20", "svd_f50", "svd_f100",
     "knn_basic_k20", "knn_basic_k40", "knn_basic_k80",
     "knn_means_k20", "knn_means_k40", "knn_means_k80",
+    "nmf_f50",
     # Add your own keys here when you extend algo_from_key().
 }
 
@@ -51,6 +56,9 @@ def algo_from_key(key):
     if key.startswith("svd"):
         n = int(key.split("f")[1])
         return SVD(n_factors=n, random_state=42)
+    if key.startswith("nmf"):
+        n = int(key.split("f")[-1])
+        return NMF(n_factors=n, random_state=42)
     k = int(key.split("k")[-1])
     if key.startswith("knn_basic"):
         return KNNBasic(k=k, sim_options=_SIM_OPTS, verbose=False)
@@ -115,7 +123,11 @@ class RecommenderFlow(FlowSpec):
         out = os.path.join(MODELS_DIR, "recommender.pkl")
         with open(out, "wb") as f:
             pickle.dump({"algo": self.algo}, f)
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        versioned = os.path.join(MODELS_DIR, f"recommender_{ts}.pkl")
+        shutil.copy(out, versioned)
         print(f"Saved → {out}")
+        print(f"Versioned → {versioned}")
         print(f"RMSE: {self.rmse}  MAE: {self.mae}")
         self.next(self.end)
 
